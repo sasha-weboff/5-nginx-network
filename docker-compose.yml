@@ -1,0 +1,18 @@
+version: “3”
+services:
+  postgres:
+    image: postgres:latest
+    restart: always
+    ports:
+    - 5432:5432
+    networks:
+    - my-pg-network
+    volumes:
+    - /home/alaricode/volume-dz-1:/data/pg
+    environment:
+    - POSTGRES_USER=admin
+    - POSTGRES_PASSWORD=admin
+
+networks:
+  my-pg-network:
+    driver: bridge
